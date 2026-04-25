@@ -1,0 +1,38 @@
+model:
+  name: flashzoi_1B
+  conv_tower:
+    # Identical to Flashzoi base — do not modify
+    n_blocks: 7
+    base_filters: 512
+    pool_size: 2
+    activation: gelu
+  transformer:
+    n_layers: 16        # was 8 in base Flashzoi
+    d_model: 2048       # was 1536
+    n_heads: 16
+    n_kv_heads: 4       # GQA, ratio 4:1 as in Flashzoi
+    head_dim: 128
+    d_ff: 5632          # ~2.75× d_model with SwiGLU
+    activation: swiglu
+    pos_encoding: rope
+    rope_base: 10000
+    attn_impl: flash_attn_2
+    dropout: 0.1
+  output_heads:
+    human_rnaseq: 7611       # Borzoi human track count
+    human_atac_dnase: 1463
+    human_chip: 943
+    mouse_rnaseq: 2376
+    mouse_atac_dnase: 491
+    mouse_chip: 250
+  total_params_target: 1.02e9   # verify after instantiation
+  initialization:
+    strategy: continue_from_flashzoi
+    source_checkpoint: huggingface://johahi/flashzoi-replicate-0
+    copy_layers:
+      conv_tower: full
+      transformer: first_8_layers   # remaining 8 layers init fresh
+      output_heads: full
+    fresh_init:
+      method: scaled_normal
+      std: 0.02

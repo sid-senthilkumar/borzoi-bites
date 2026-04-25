@@ -1,0 +1,18 @@
+schedule:
+  time: "08:00"
+  timezone: "America/Los_Angeles"
+
+output:
+  dir: reports/daily
+  format: markdown
+
+plots:
+  loss_window_steps: 1000
+  output_dir: plots
+
+logs:
+  train_jsonl: logs/train.jsonl
+  metrics_csv: logs/metrics.csv
+  tier2_events: logs/tier2_events.jsonl
+  decisions_pending: logs/decisions_pending.jsonl
+  tier1_pending: logs/tier1_pending.jsonl

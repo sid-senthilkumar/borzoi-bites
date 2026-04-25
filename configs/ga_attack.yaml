@@ -1,0 +1,51 @@
+ga:
+  population_size: 100
+  generations: 200          # HARD CAP
+  mutation_rate_per_base: 0.02
+  recombination_rate: 0.5
+  elitism_n: 5
+  tournament_size: 4
+
+fitness:
+  objective: maximize
+  target_track: null         # set per-sequence to matching tissue track
+  aggregation: mean_coverage_central_32kb
+
+plausibility_constraints:
+  gc_balance:
+    max_deviation_from_seed: 0.05
+  motif_preservation:
+    database: jaspar_2024_core_vertebrates
+    min_score_threshold: 0.85
+    preserve_top_n_in_seed: 5
+  transition_bias:
+    transition_to_transversion_ratio: 2.0
+  edit_distance:
+    max_substitutions: 50    # ~0.01% of sequence length
+    max_indels: 0            # substitutions only
+
+termination:
+  max_generations: 200
+  early_stop_no_improvement_n: 30  # stop if no improvement in 30 generations
+  max_wall_clock_per_seed_minutes: 45
+
+resources:
+  sequences_in_parallel: 4   # batch GA evaluations across 4 seeds
+  total_seeds: 1000
+  total_max_wall_clock_hours: 168  # 1 week HARD CAP
+
+seeds:
+  n_total: 1000
+  per_track: 100
+  activity_percentile: 95    # top 5% of measured RNA-seq coverage
+  tissues:
+    - brain_cortex
+    - brain_hippocampus
+    - liver
+    - kidney
+    - heart
+    - K562
+    - GM12878
+    - HepG2
+    - lung
+    - skeletal_muscle

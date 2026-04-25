@@ -1,0 +1,12 @@
+data/borzoi_corpus/
+data/webdataset_shards/
+checkpoints/
+logs/*.jsonl
+logs/*.csv
+logs/*.log
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+wandb/
+*.tmp
